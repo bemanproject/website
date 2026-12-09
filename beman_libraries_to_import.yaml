@@ -7,11 +7,6 @@ execution:
     - docs/overview.md
     - docs/resources.md
 
-task:
-  files:
-    - docs/resources.md
-    - docs/examples.md
-
 cache_latest:
   files:
     - docs/README.md: development.md
