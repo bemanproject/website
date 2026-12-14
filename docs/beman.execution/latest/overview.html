@@ -1496,19 +1496,75 @@ struct queryable {
 <details>
 <summary class="title"><code>bulk(<i>sndr</i>, <i>policy</i>, <i>shape</i>, <i>fun</i>) -&gt; <i>sender</i></code></summary>
 <div class="content">
-
+<div class="paragraph">
+<p>When <code>sndr</code> completes successfully, the algorithm <code>bulk</code> invokes <code>fun(index, args&#8230;&#8203;)</code> with each value in the range <code>[0&#8230;&#8203;shape)</code>:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>index</code> is the index to process.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The parameter <code>policy</code> indicates whether the invocations of <code>fun</code> can be concurrent. When <code>sndr</code> completes with <code>set_error</code> or <code>set_stopped</code>, <code>bulk</code> completes correspondingly.</p>
+</div>
+<div class="paragraph">
+<p>The default implementation of <code>bulk</code> is identical to <code>bulk_chunked</code>: it invokes <code>fun</code> without any scheduling where <code>sndr</code> completed. Schedulers may customize <code>bulk</code> to suit the needs of the scheduler.</p>
+</div>
+<div class="paragraph">
+<p><strong>Completions</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The completions of <code>sndr</code>.</p>
+</li>
+<li>
+<p><a href="#set-error"><code>set_error</code></a> with an error argument for any errors the scheduler may produce.</p>
+</li>
+<li>
+<p><code>[set_error](#set-error)(std::exception_ptr)</code> if any of invocations of <code>fun</code> isn&#8217;t <code>noexcept</code>.</p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title">Example</summary>
+<div class="content">
+<div class="paragraph">
+<p>The example defines a <code>print</code> function used as argument to <code>bulk</code> which prints its arguments and the thread ID where it executes. The work graph constructed starts work on a parallel schedule. The work consists of a value send to <code>bulk</code>. The <code>std::par</code> argument indicates that the <code>10</code> invocations can be concurrent.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-c++ hljs" data-lang="c++">auto print([](auto&amp;&amp;... v){
+        std::println("idx={} arg={} thread={}", v..., std::this_thread::get_id());
+    });
+ex::sync_wait(
+    ex:starts_on(
+        ex::get_parallel_scheduler(),
+        ex::just(42) | ex::bulk(std::par, 10, print)
+    )
+);</code></pre>
+</div>
+</div>
+</div>
+</details>
 </div>
 </details>
 <details>
 <summary class="title"><code>bulk_chunked(<i>sndr</i>, <i>policy</i>, <i>shape</i>, <i>fun</i>) -&gt; <i>sender</i></code></summary>
 <div class="content">
-
+<div class="paragraph">
+<p>The algorithm <code>bulk_chunked</code> behaves like <a href="#bulk"><code>bulk</code></a>. The &#8220;chunked&#8221; indicates that a scheduler specializing this algorithm should process the indices in chunks.</p>
+</div>
 </div>
 </details>
 <details>
 <summary class="title"><code>bulk_unchunked(<i>sndr</i>, <i>policy</i>, <i>shape</i>, <i>fun</i>) -&gt; <i>sender</i></code></summary>
 <div class="content">
-
+<div class="paragraph">
+<p>The algorithm <code>bulk_unchunked</code> behaves like <a href="#bulk"><code>bulk</code></a>. The &#8220;unchunked&#8221; indicates that a scheduler specializing this algorithm should process the indices individually.</p>
+</div>
 </div>
 </details>
 <details>
@@ -1722,6 +1778,133 @@ std::execution::sync_wait(
 
 </div>
 </details>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_schedulers"><a class="anchor" href="#_schedulers"></a>Schedulers</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>inline_scheduler</code></p>
+</li>
+<li>
+<p><code>parallel_scheduler</code></p>
+</li>
+</ul>
+</div>
+<details>
+<summary class="title"><code>parallel_scheduler_replacement::bulk_item_receiver_proxy</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The class <code>bulk_item_receiver_proxy</code> publicly derives from <a href="#receiver_proxy">receiver_proxy</a>. It adds one member:</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code>parallel_scheduler_replacement::parallel_scheduler_backend</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The class <code>parallel_scheduler_replacement::parallel_scheduler_backend</code> defines an abstract interface used to implement <a href="#parallel_scheduler">parallel_scheduler</a>. Implementations of its member functions invoke members on a <a href="#receiver_proxy">receiver_proxy</a> or a <a href="#bulk_item_receiver_proxy">bulk_item_receiver_proxy</a> on the execution context represented by the <code>parallel_scheduler_backend</code> object. It has the following members:</p>
+</div>
+<details>
+<summary class="title">Example</summary>
+<div class="content">
+<div class="paragraph">
+<p>The example defines a specialization of <code>parallel_scheduler_backend</code> using one thread. It replaces the <a href="#query_parallel_scheduler_backend">std::execution::parallel_scheduler_replacement::query_parallel_scheduler_backend</a> causing <a href="#get_parallel_scheduler">get_parallel_scheduler()</a> to return a <a href="#parallel_scheduler">parallel_scheduler</a> backed by an object of the custom <code>backend</code> class.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-c++ hljs" data-lang="c++">namespace {
+template &lt;typename... Args&gt;
+auto trace(std::format_string&lt;Args...&gt; fmt, Args&amp;&amp;... args) -&gt; void {
+    auto line(std::format(fmt, std::forward&lt;Args&gt;(args)...));
+    line += '\n';
+    std::cout.write(line.data(), std::streamsize(line.size())).flush();
+}
+
+class backend final: public ex::parallel_scheduler_replacement::parallel_scheduler_backend {
+    using receiver_proxy           = ex::parallel_scheduler_replacement::receiver_proxy;
+    using bulk_item_receiver_proxy = ex::parallel_scheduler_replacement::bulk_item_receiver_proxy;
+
+  public:
+    // This parallel scheduler isn't particularly parallel; it uses a single thread for scheduled
+    // work. The std::span&lt;std::byte&gt; is a buffer used by scheduled work to store temporary data:
+    // it could be used to hold an operation state and avoid the spawn.
+    auto schedule(receiver_proxy&amp; rcvr, std::span&lt;std::byte&gt;) noexcept -&gt; void override final {
+        submit(rcvr, []() noexcept {});
+    }
+    auto schedule_bulk_chunked(std::size_t shape, bulk_item_receiver_proxy&amp; rcvr, std::span&lt;std::byte&gt;) noexcept
+        -&gt; void override final {
+        submit(rcvr, [&amp;rcvr, shape]() noexcept { if (0u &lt; shape) { rcvr.execute(0, shape); } });
+    }
+    auto schedule_bulk_unchunked(std::size_t shape, bulk_item_receiver_proxy&amp; rcvr, std::span&lt;std::byte&gt;) noexcept
+        -&gt; void override final {
+        submit(rcvr, [&amp;rcvr, shape]() noexcept {
+            for (std::size_t i{}; i != shape; ++i) {
+                rcvr.execute(i, i + 1u);
+            }
+        });
+    }
+    ~backend() override final {
+        trace("destroying backend");
+        scope.request_stop();
+        ex::sync_wait(scope.join());
+        loop.finish();
+        thread.join();
+        trace("backend destroyed");
+    }
+
+  private:
+    auto submit(receiver_proxy&amp; rcvr, auto work) -&gt; void {
+        ex::spawn(ex::starts_on(this-&gt;loop.get_scheduler(),
+                                ex::just() | ex::then([&amp;rcvr, work = std::move(work)]() noexcept {
+                                    work();
+                                    rcvr.set_value();
+                                })) |
+                      ex::upon_stopped([&amp;rcvr]() noexcept { rcvr.set_stopped(); }),
+                  scope.get_token());
+    }
+    void               run() { loop.run(); }
+    ex::counting_scope scope;
+    ex::run_loop       loop;
+    std::thread        thread{[this] { run(); }};
+};
+} // namespace
+
+namespace beman::execution::parallel_scheduler_replacement {
+auto query_parallel_scheduler_backend() -&gt; std::shared_ptr&lt;parallel_scheduler_backend&gt; {
+    static auto rc{std::make_shared&lt;backend&gt;()};
+    return rc;
+}
+} // namespace beman::execution::parallel_scheduler_replacement</code></pre>
+</div>
+</div>
+</div>
+</details>
+</div>
+</details>
+<details>
+<summary class="title"><code>std::shared_ptr&lt;parallel_scheduler_backend&gt; parallel_scheduler_replacement::query_parallel_scheduler_backend()</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The function <code>query_parallel_scheduler_backend</code> is a replaceable function, similar to <code>::operator new</code> and <code>::operator delete</code>. It can be customized to cause <a href="#get_parallel_scheduler">get_parallel_scheduler()</a> to return a <a href="#parallel_scheduler">parallel_scheduler</a> which is backed by a custom backend.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code>parallel_scheduler_replacement::receiver_proxy</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The class <code>receiver_proxy</code> defines an interface used by type-erased schedulers like <a href="#parallel_scheduler">parallel_scheduler</a> and <a href="#task_scheduler">task_scheduler</a> via the <a href="#parallel_scheduler_backend">parallel_scheduler_backend</a>. It has the following members:</p>
+</div>
+</div>
+</details>
+<div class="ulist">
+<ul>
+<li>
+<p><code>task_scheduler</code></p>
+</li>
+</ul>
 </div>
 </div>
 <div class="sect2">
