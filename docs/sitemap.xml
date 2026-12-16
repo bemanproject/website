@@ -25,9 +25,6 @@
 <loc>https://bemanproject.org/docs/sitemap-beman.scope.xml</loc>
 </sitemap>
 <sitemap>
-<loc>https://bemanproject.org/docs/sitemap-beman.task.xml</loc>
-</sitemap>
-<sitemap>
 <loc>https://bemanproject.org/docs/sitemap-beman.transform_view.xml</loc>
 </sitemap>
 </sitemapindex>
