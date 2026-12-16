@@ -44,9 +44,7 @@ SPECIAL_LABELS = {
 }
 
 MRDOCS_CONFIG_PATH = "docs/mrdocs.yml"
-MRDOCS_EXTRA_INCLUDES = {
-    "task": ["../../execution/include"],
-}
+MRDOCS_EXTRA_INCLUDES: dict[str, list[str]] = {}
 
 
 def render_mrdocs_config(repo_name: str, staged_repo: Path) -> str:
