@@ -22,6 +22,7 @@ nav:
       - NYC Hackathon: blog/nyc-hackathon/index.md
       - Beman Project Introduction Online: blog/beman-tutorial/index.md
       - About The Beman Project: blog/about-beman/index.md
+  - Donate: donate.md
 
 markdown_extensions:
   - admonition
