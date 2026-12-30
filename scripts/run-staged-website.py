@@ -133,6 +133,7 @@ def copy_static_assets(stage_root: Path, content_root: Path):
 def migrate_pages(stage_root: Path, content_root: Path):
     shutil.copy2(stage_root / "pages" / "index.md", content_root / "index.md")
     shutil.copy2(stage_root / "pages" / "talks.md", content_root / "talks.md")
+    shutil.copy2(stage_root / "pages" / "donate.md", content_root / "donate.md")
 
     libraries_source = stage_root / "src" / "pages" / "libraries.md"
     metadata, body = strip_frontmatter(libraries_source.read_text())

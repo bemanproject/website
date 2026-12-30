@@ -1,6 +1,7 @@
 const toggle = document.querySelector(".nav-toggle");
 const menu = document.querySelector("#nav-menu");
 const themeToggles = document.querySelectorAll(".theme-toggle");
+const COPIED_ICON_MS = 1500;
 
 function currentTheme() {
   return document.documentElement.getAttribute("data-theme") === "dark"
@@ -37,4 +38,23 @@ themeToggles.forEach((themeToggle) => {
   themeToggle.addEventListener("click", () => {
     setTheme(currentTheme() === "dark" ? "light" : "dark");
   });
+});
+
+function copyOnClick(button, text) {
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(text);
+    button.classList.add("copied");
+    window.setTimeout(() => {
+      button.classList.remove("copied");
+    }, COPIED_ICON_MS);
+  });
+}
+
+document.querySelectorAll(".donate-details").forEach((account) => {
+  const lines = [...account.tBodies[0].rows].map((row) => {
+    const [name, value] = [...row.cells].map((cell) => cell.textContent);
+    copyOnClick(row.querySelector(".copy-button"), value);
+    return `${name}: ${value}`;
+  });
+  copyOnClick(account.tHead.querySelector(".copy-button"), lines.join("\n"));
 });

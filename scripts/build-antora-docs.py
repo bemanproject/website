@@ -1049,6 +1049,7 @@ def write_supplemental_ui(work_root: Path) -> Path:
                 '        <a class="navbar-item" href="{{{siteRootPath}}}/../libraries/">Libraries</a>',
                 '        <a class="navbar-item" href="{{{siteRootPath}}}/../talks/">Talks</a>',
                 '        <a class="navbar-item" href="{{{siteRootPath}}}/../blog/">Blog</a>',
+                '        <a class="navbar-item" href="{{{siteRootPath}}}/../donate/">Donate</a>',
                 "      </div>",
                 '      <div class="social-links" aria-label="Community links">',
                 '        <a class="social-link discourse" href="https://discourse.bemanproject.org/" aria-label="Discourse Forum"></a>',

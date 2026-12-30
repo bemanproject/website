@@ -312,6 +312,75 @@ html[data-theme="dark"] .theme-toggle-icon-light {
   line-height: 1.35;
 }
 
+.donate-hero {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 4rem 1rem 5rem;
+  text-align: center;
+}
+
+.donate-hero img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+}
+
+.donate-hero h1 {
+  margin: 1rem 0;
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.donate-hero > p {
+  margin: 0 0 2rem;
+  color: var(--ifm-color-content-secondary);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.donate-details {
+  display: table;
+  max-width: 28rem;
+  margin: 1rem auto 0;
+  text-align: left;
+}
+
+.copy-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+}
+
+.copy-button::after {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  background: var(--ifm-color-content-secondary);
+  content: "";
+  mask: center / contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z'/%3E%3C/svg%3E");
+}
+
+.copy-button:hover::after,
+.copy-button.copied::after {
+  background: var(--ifm-color-primary);
+}
+
+.copy-button.copied::after {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z'/%3E%3C/svg%3E");
+}
+
 .home-features {
   max-width: var(--page-max);
   margin: 0 auto;
