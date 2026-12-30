@@ -2147,6 +2147,14 @@ auto query_parallel_scheduler_backend() -&gt; std::shared_ptr&lt;parallel_schedu
 </ul>
 </div>
 <details>
+<summary class="title"><code>dependent_sender_error</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The class <code>dependent_sender_error</code> is derived from <code>std::exception</code> without any further additions.</p>
+</div>
+</div>
+</details>
+<details>
 <summary class="title"><code>env&lt;Ev...&gt;</code></summary>
 <div class="content">
 <div class="paragraph">
@@ -2337,6 +2345,27 @@ auto query_parallel_scheduler_backend() -&gt; std::shared_ptr&lt;parallel_schedu
 </div>
 </details>
 <details>
+<summary class="title"><code><i>call-with-default</i>(<i>fn</i>, <i>def</i>, <i>args...</i>)</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The function <code>call-with-default(fn, def, args&#8230;&#8203;)</code> returns</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>the result of <code>fn(args&#8230;&#8203;)</code> if this expression is valid,</p>
+</li>
+<li>
+<p>the result of <em>def</em> otherwise</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The <code>noexcept</code> of the function call is what <code>noexcept(result-expr)</code> yields.</p>
+</div>
+</div>
+</details>
+<details>
 <summary class="title"><code>concept <i>class-type</i>&lt;T&gt;</code></summary>
 <div class="content">
 <div class="paragraph">
@@ -2398,6 +2427,14 @@ auto query_parallel_scheduler_backend() -&gt; std::shared_ptr&lt;parallel_schedu
 <p><code>set_stopped_t()</code></p>
 </li>
 </ol>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code><i>decay-copyable-result-datums</i>(<a href="#completion_signatures"><i>completion-signatures</i></a>)</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The function <code>decay-copyable-result-datums(completion-signatures)</code> takes a specialization of <a href="#completion_signatures">completion_signatures</a> as argument and throws an exception (making the function invocation a non-<code>constexpr</code> one) if any of these argument type <code>T</code> of any signatures isn&#8217;t constructible from <code>T</code> to <code>decay_t&lt;T&gt;</code>, i.e., an lvalue would need to be copied but can&#8217;t be copied.</p>
 </div>
 </div>
 </details>
@@ -2534,107 +2571,28 @@ auto query_parallel_scheduler_backend() -&gt; std::shared_ptr&lt;parallel_schedu
 </div>
 </details>
 <details>
-<summary class="title"><code>struct <i>product-type</i>&lt;T...&gt;</code></summary>
+<summary class="title"><code><i>not-a-scheduler</i></code></summary>
 <div class="content">
 <div class="paragraph">
-<p>The type <code>product-type&lt;T&#8230;&#8203;&gt;</code> is a <code>tuple</code>-like type. Instead of constructors it supports only direct initialization, allowing it to hold inplace constructed elements. It supports <code>p.get&lt;I&gt;()</code> and <code>p.apply(fun)</code> member functions.</p>
+<p>TODO</p>
 </div>
 </div>
 </details>
-<details>
-<summary class="title"><code><i>query-with-default</i>(tag, env, value)</code></summary>
-<div class="content">
 <div class="paragraph">
-<p>Returns</p>
+<p>The class <code>not-a-scheduler</code> is a <a href="#scheduler">scheduler</a> without being usable as a scheduler due to the <a href="#scheduler">schedule</a> operation returning a <a href="#not-a-sedner">not-a-sender</a>. This class is used by sender senders to deal with specific errors.</p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p><code>tag(env)</code> if this expression is well-formed</p>
-</li>
-<li>
-<p><code>value</code> otherwise</p>
-</li>
-</ul>
-</div>
-</div>
-</details>
-<details>
-<summary class="title"><code>concept <i>queryable</i>&lt;T&gt;</code></summary>
-<div class="content">
 <div class="paragraph">
-<p>Determines if objects of type <code>T</code> are queryable: <code>destructible&lt;T&gt;</code>. The semantic implication is that using the queryable object behaves as required.</p>
+<p>The class <code>not-a-sender</code> is a <a href="#sender">sender</a> but with its always throwing <a href="#get_completion_signatures">get_completion_signatures</a> it isn&#8217;t a <a href="#sender_in">sender_in</a>. It is used to the result of <a href="#schedule">schedule</a> operation of <a href="#not-a-scheduler">not-a-scheduler</a>.</p>
 </div>
-</div>
-</details>
-<details>
-<summary class="title"><code>concept <i>receiver-of</i>&lt;Rcvr, Signatures&gt;</code></summary>
-<div class="content">
 <div class="paragraph">
-<p>This concept determines if an object of type <code>Rcvr</code> is a receiver (i.e., <code>receiver&lt;Rcvr&gt;</code> is <code>true</code>) and supports each of the completion signatures in <code>Signatures</code>.</p>
+<p>The class template <code>overload-set&lt;Fun&#8230;&#8203;&gt;</code> turns a set of function objects <code>Fun&#8230;&#8203;</code> into a function object whose overload set is made up of the function objects. Only class types are supported: neither function pointers nor member function pointers are supported.</p>
 </div>
-</div>
-</details>
-<details>
-<summary class="title"><code><i>SCHED-ENV</i>(sch)</code></summary>
+<div class="listingblock">
 <div class="content">
-<div class="paragraph">
-<p>The expression <code>SCHED-ENV(sch)</code> yields a queryable <code>o</code> such that</p>
+<pre class="highlightjs highlight"><code class="language-c++ hljs" data-lang="c++">assert(1 == std::invoke(overload-set{[](auto){ return 1; }, [](int){ return 2; }}, 0l));
+assert(2 == std::invoke(overload-set{[](auto){ return 1; }, [](int){ return 2; }}, 0));</code></pre>
 </div>
 </div>
-</details>
-<details>
-<summary class="title"><code><i>scope-join-t</i></code></summary>
-<div class="content">
-<div class="paragraph">
-<p>The type <code>scope-join-t</code> is used with <code>basic-sender</code> to create a sender which completes when a counting scope becomes closed and empty.</p>
-</div>
-</div>
-</details>
-<details>
-<summary class="title"><code><i>scope-state-type</i></code></summary>
-<div class="content">
-<div class="paragraph">
-<p>The type <code>scope-state-type</code> is used to represent the state a counting scope is currently in. The values are</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><code>unused</code></p>
-</li>
-<li>
-<p><code>open</code></p>
-</li>
-<li>
-<p><code>open-and-joining</code></p>
-</li>
-<li>
-<p><code>closed</code></p>
-</li>
-<li>
-<p><code>closed-and-joining</code></p>
-</li>
-<li>
-<p><code>unused-and-closed</code></p>
-</li>
-<li>
-<p><code>joined</code></p>
-</li>
-</ul>
-</div>
-</div>
-</details>
-<details>
-<summary class="title"><code><i>sender-awaitable</i>&lt;Sndr, Promise&gt;</code></summary>
-<div class="content">
-<div class="paragraph">
-<p>The specialization <code>sender-awaitable&lt;Sndr, Promise&gt;</code> is an awaiter implemented by getting the result of the <code>Sndr</code> completion.</p>
-</div>
-</div>
-</details>
-<details>
-<summary class="title"><code>concept <i>simple-allocator</i>&lt;Alloc&gt;</code></summary>
-<div class="content">
 <div class="paragraph">
 <p>The concept <code>simple-allocator&lt;Alloc&gt;</code> determines if <code>Alloc</code> is a basic allocator. If <code>alloc</code> is an object of type <code>Alloc</code>, the following need to be <code>true</code>:</p>
 </div>
@@ -2654,67 +2612,6 @@ auto query_parallel_scheduler_backend() -&gt; std::shared_ptr&lt;parallel_schedu
 </li>
 </ul>
 </div>
-</div>
-</details>
-<details>
-<summary class="title"><code>concept <i>single-sender</i>&lt;Sndr, Env...&gt;</code></summary>
-<div class="content">
-<div class="paragraph">
-<p>The test <code>single-sender&lt;Sndr, Env&#8230;&#8203;&gt;</code> is <code>true</code> if <code>Sndr</code> has exactly one successful completion signature when using an environment of type <code>Env&#8230;&#8203;</code>.</p>
-</div>
-</div>
-</details>
-<details>
-<summary class="title"><code><i>single-sender-value-type</i>&lt;Sndr, Env...&gt;</code></summary>
-<div class="content">
-<div class="paragraph">
-<p>The type <code>single-sender-value-type&lt;Sndr, Env&#8230;&#8203;&gt;</code> is defined if <code>Sndr</code> has exactly one successful completion signature <code>set_value_t(T&#8230;&#8203;)</code> when using an environment of type <code>Env&#8230;&#8203;</code>. The type is</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><code>T&#8230;&#8203;</code> if <code>1u == sizeof&#8230;&#8203;(T)</code> (i.e., there is one element);</p>
-</li>
-<li>
-<p><code>void</code> if <code>0u == sizeof&#8230;&#8203;(T)</code> (i.e., there is no element);</p>
-</li>
-<li>
-<p><code>std::tuple&lt;T&#8230;&#8203;&gt;</code> otherwise.</p>
-</li>
-</ul>
-</div>
-</div>
-</details>
-<details>
-<summary class="title"><code><i>stop-when</i>(<i>sndr</i>, <i>token</i>)</code></summary>
-<div class="content">
-
-</div>
-</details>
-<details>
-<summary class="title"><code><i>TRY-QUERY</i>(q, tag, a...)</code></summary>
-<div class="content">
-<div class="paragraph">
-<p>Tries to apply the query <code>tag</code> to the queryable object <code>q</code>: if passing the arguments <code>a&#8230;&#8203;</code> is valid passes these arguments (<code>AS-CONST(q).query(tag, a&#8230;&#8203;)</code>), otherwise queries <code>q</code> for <code>tag</code> without the arguments (<code>AS-CONST(q).query(tag)</code>), although the arguments are evaluated.</p>
-</div>
-</div>
-</details>
-<details>
-<summary class="title"><code>concept <i>valid-completion-for</i>&lt;Signature, Rcvr&gt;</code></summary>
-<div class="content">
-<div class="paragraph">
-<p>This concept determines if an object of type <code>Rcvr</code> supports the completion signature <code>Signature</code>.</p>
-</div>
-</div>
-</details>
-<details>
-<summary class="title"><code>concept <i>valid-specialization</i>&lt;T, Args...&gt;</code></summary>
-<div class="content">
-<div class="paragraph">
-<p>This concept determines if the class template <code>T</code> can be specialized with arguments <code>Args&#8230;&#8203;</code>, i.e., if <code>T&lt;Args&#8230;&#8203;&gt;</code> is valid.</p>
-</div>
-</div>
-</details>
 </div>
 </div>
 </div>
