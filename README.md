@@ -136,9 +136,10 @@ reference AsciiDoc, and Antora Collector imports those pages into each library
 component.
 
 The library list and extra Markdown pages come from
-`beman_libraries_to_import.yaml`. Keep library repos adjacent to this website
-repo, e.g. `../optional`, `../execution`, `../task`. Top-level library
-`README.md` files are included automatically on each library overview page.
+`beman_libraries_to_import.yaml`. Keep every configured library checkout next to
+the website repository, such as `../optional`, `../execution`, and `../task`.
+Top-level library `README.md` files are included automatically on each library
+overview page.
 
 Required tools:
 
@@ -153,8 +154,8 @@ $ make start
 $ make build
 ```
 
-To add a library, edit `beman_libraries_to_import.yaml`, put the repo next to
-`website`, then run `make start`.
+See [Writing Documentation](docs/documentation.md) for how to add a library to
+the website, import prose pages, and document public APIs with MrDocs.
 
 The first Antora build downloads the default UI bundle; later builds reuse the
 local Antora cache under `$TMPDIR/beman-website-work/antora-cache`.
