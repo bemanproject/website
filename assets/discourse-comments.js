@@ -9,6 +9,9 @@
   window.DiscourseEmbed = {
     discourseUrl,
     discourseEmbedUrl: window.location.href,
+    fullApp: true,
+    dynamicHeight: true,
+    embedMaxHeight: 800,
   };
 
   const script = document.createElement("script");
