@@ -364,7 +364,7 @@
 <h2 id="_stdexecution_overview"><a class="anchor" href="#_stdexecution_overview"></a>std::execution Overview</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This page provides an overview of the components in <code>std::execution</code>. The documentation on this page doesn’t represent all details of the specification. However, it should capture enough details to be a suitable resource to determine how the various components are used.</p>
+<p>This page provides an overview of the components in <code>std::execution</code>. The documentation on this page doesn&#8217;t represent all details of the specification. However, it should capture enough details to be a suitable resource to determine how the various components are used.</p>
 </div>
 <div class="paragraph">
 <p>For each of the components a summary view is provided. To get more details expand the respective section.</p>
@@ -372,7 +372,7 @@
 <div class="sect2">
 <h3 id="_terms"><a class="anchor" href="#_terms"></a>Terms</h3>
 <div class="paragraph">
-<p>This section defines a few terms used throughout the description on this page. The terms aren’t taken from the specification and are, thus, somewhat informal.</p>
+<p>This section defines a few terms used throughout the description on this page. The terms aren&#8217;t taken from the specification and are, thus, somewhat informal.</p>
 </div>
 <details>
 <summary class="title">completion signal</summary>
@@ -383,13 +383,13 @@
 <div class="ulist">
 <ul>
 <li>
-<p><code>std::execution::set_value(_receiver_, _args_&#8230;&#8203;)</code> is called when an operation completes successfully. A call to this completion function is referred to as <em>value completion signal</em>.</p>
+<p><code>std::execution::set_value(receiver, args&#8230;&#8203;)</code> is called when an operation completes successfully. A call to this completion function is referred to as <em>value completion signal</em>.</p>
 </li>
 <li>
-<p><code>std::execution::set_error(_receiver_, _error_)</code> is called when an operation fails to deliver its success results. A call to this completion function is referred to as <em>error completion signal</em>.</p>
+<p><code>std::execution::set_error(receiver, error)</code> is called when an operation fails to deliver its success results. A call to this completion function is referred to as <em>error completion signal</em>.</p>
 </li>
 <li>
-<p><code>std::execution::set_stopped(_receiver_)</code> is called when an operation was cancelled. A call to this completion function is referred to as <em>cancellation completion signal</em>.</p>
+<p><code>std::execution::set_stopped(receiver)</code> is called when an operation was cancelled. A call to this completion function is referred to as <em>cancellation completion signal</em>.</p>
 </li>
 <li>
 <p>Collectively the value, error, and cancellation completion signals are referred to as <em>completion signal</em>. Note that any `start`ed asynchronous operation triggers exactly one completion signal.</p>
@@ -402,7 +402,7 @@
 <summary class="title">environment</summary>
 <div class="content">
 <div class="paragraph">
-<p>The term <em>environment</em> refers to the bag of properties associated with an <code>_object_</code> by the call <code>std::execution::get_env(_object_)</code>. By default the environment for objects is empty (<code>std::execution::env&lt;&gt;</code>). In particular, environments associated with <code>receiver`s are used to provide access to properties like the <a href="#get_stop_token">stop token</a>, <a href="#get_scheduler">scheduler</a>, or <a href="#get_allocator">allocator</a> associated with the `receiver</code>. The various properties associated with an object are accessed via <a href="#queries">queries</a>.</p>
+<p>The term <em>environment</em> refers to the bag of properties associated with an <code>object</code> by the call <code>std::execution::get_env(object)</code>. By default the environment for objects is empty (<code>std::execution::env&lt;&gt;</code>). In particular, environments associated with <code>receiver`s are used to provide access to properties like the <a href="#get_stop_token">stop token</a>, <a href="#get_scheduler">scheduler</a>, or <a href="#get_allocator">allocator</a> associated with the `receiver</code>. The various properties associated with an object are accessed via <a href="#queries">queries</a>.</p>
 </div>
 </div>
 </details>
@@ -424,10 +424,10 @@
 <summary class="title"><code>operation_state&lt;<i>State</i>&gt;</code></summary>
 <div class="content">
 <div class="paragraph">
-<p>Operation states represent asynchronous operations ready to be `start`ed or executing. Operation state objects are normally neither movable nor copyable. Once `start`ed the object needs to be kept alive until a <a href="#completion-signals">completion signal</a> is received. Users don’t interact with operation states explicitly except when implementing new sender algorithms.</p>
+<p>Operation states represent asynchronous operations ready to be `start`ed or executing. Operation state objects are normally neither movable nor copyable. Once `start`ed the object needs to be kept alive until a <a href="#completion-signals">completion signal</a> is received. Users don&#8217;t interact with operation states explicitly except when implementing new sender algorithms.</p>
 </div>
 <div class="paragraph">
-<p>Required members for <code>_State_</code>:</p>
+<p>Required members for <code>State</code>:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -469,10 +469,10 @@ static_assert(std::execution::operation_state&lt;example_state&lt;SomeReceiver&g
 <summary class="title"><code>receiver&lt;<i>Receiver</i>&gt;</code></summary>
 <div class="content">
 <div class="paragraph">
-<p>Receivers are used to receive <a href="#completion-signals">completion signals</a>: when an asynchronous operation completes the corresponding <a href="#completion-signals">completion signal</a> is called with the appropriate arguments. In addition receivers provide access to the <a href="#environment">environment</a> for the operation via the <a href="#get_env">get_env</a> method. Users don’t interact with receivers explicitly except when implementing new sender algorithms.</p>
+<p>Receivers are used to receive <a href="#completion-signals">completion signals</a>: when an asynchronous operation completes the corresponding <a href="#completion-signals">completion signal</a> is called with the appropriate arguments. In addition receivers provide access to the <a href="#environment">environment</a> for the operation via the <a href="#get_env">get_env</a> method. Users don&#8217;t interact with receivers explicitly except when implementing new sender algorithms.</p>
 </div>
 <div class="paragraph">
-<p>Required members for <code>_Receiver_</code>:</p>
+<p>Required members for <code>Receiver</code>:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -480,18 +480,18 @@ static_assert(std::execution::operation_state&lt;example_state&lt;SomeReceiver&g
 <p>The type <code>receiver_concept</code> is an alias for <code>receiver_tag</code> or a type derived thereof.</p>
 </li>
 <li>
-<p>Rvalues of type <code>_Receiver_</code> are movable.</p>
+<p>Rvalues of type <code>Receiver</code> are movable.</p>
 </li>
 <li>
-<p>Lvalues of type <code>_Receiver_</code> are copyable (if a <code>_Receiver_</code> is only passed via an rvalue, the type doesn&#8217;t need to be copyable).</p>
+<p>Lvalues of type <code>Receiver</code> are copyable (if a <code>Receiver</code> is only passed via an rvalue, the type doesn&#8217;t need to be copyable).</p>
 </li>
 <li>
-<p><code>std::execution::get_env(_receiver_)</code> returns an object. By default this operation returns <code>std::execution::env&lt;&gt;</code>.</p>
+<p><code>std::execution::get_env(receiver)</code> returns an object. By default this operation returns <code>std::execution::env&lt;&gt;</code>.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>Typical members for <code>_Receiver_</code>:</p>
+<p>Typical members for <code>Receiver</code>:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -553,13 +553,13 @@ static_assert(std::execution::receiver&lt;example_receiver&lt;SomeReceiver&gt;&g
 <summary class="title"><code>receiver_of&lt;<i>Receiver, Completions</i>&gt;</code></summary>
 <div class="content">
 <div class="paragraph">
-<p>The concept <code>receiver_of&lt;Receiver, Completions&gt;</code> tests whether <code>std::execution::receiver&lt;_Receiver_&gt;</code> is true and if an object of type <code>_Receiver_</code> can be invoked with each of the <a href="#completion-signals">completion signals</a> in <code>_Completions_</code>.</p>
+<p>The concept <code>receiver_of&lt;Receiver, Completions&gt;</code> tests whether <code>std::execution::receiver&lt;Receiver&gt;</code> is true and if an object of type <code>Receiver</code> can be invoked with each of the <a href="#completion-signals">completion signals</a> in <code>Completions</code>.</p>
 </div>
 <details>
 <summary class="title">Example</summary>
 <div class="content">
 <div class="paragraph">
-<p>The example defines a simple <code>receiver</code> and tests whether it models <code>receiver_of</code> with different <a href="#completion-signals">completion signals</a> in <code>_Completions_</code> (note that not all cases are true).</p>
+<p>The example defines a simple <code>receiver</code> and tests whether it models <code>receiver_of</code> with different <a href="#completion-signals">completion signals</a> in <code>Completions</code> (note that not all cases are true).</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -583,7 +583,7 @@ static_assert(std::execution::receiver_of&lt;example_receiver,
     std::execution::completion_signatures&lt;
         std::execution::set_value_t(int)
     &gt;&gt;);
-// providing only a subset of signals doesn’t model receiver_of:
+// providing only a subset of signals doesn't model receiver_of:
 static_assert(not std::execution::receiver_of&lt;example_receiver,
     std::execution::completion_signatures&lt;
         std::execution::set_value_t(),
@@ -602,27 +602,27 @@ static_assert(not std::execution::receiver_of&lt;example_receiver,
 <p>Schedulers are used to specify the execution context where the asynchronous work is to be executed. A scheduler is a lightweight handle providing a <code>schedule</code> operation yielding a <code>sender</code> with a value <a href="#completion-signals">completion signal</a> without parameters. The completion is on the respective execution context.</p>
 </div>
 <div class="paragraph">
-<p>Requirements for <code>_Scheduler_</code>:</p>
+<p>Requirements for <code>Scheduler</code>:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>The type <code>_Scheduler_::scheduler_concept</code> is an alias for <code>scheduler_tag</code> or a type derived thereof.</p>
+<p>The type <code>Scheduler::scheduler_concept</code> is an alias for <code>scheduler_tag</code> or a type derived thereof.</p>
 </li>
 <li>
-<p><code>schedule(_scheduler_) -&gt; sender</code></p>
+<p><code>schedule(scheduler) -&gt; sender</code></p>
 </li>
 <li>
-<p>The <a href="#get_completion_scheduler">value completion scheduler</a> of the <code>sender</code>’s <a href="#environment">environment</a> is the <code>_scheduler_</code>:</p>
+<p>The <a href="#get_completion_scheduler">value completion scheduler</a> of the <code>sender&#8217;s <a href="#environment">environment</a> is the `scheduler</code>:</p>
 <div class="paragraph">
 <p><em>scheduler</em> == std::execution::get_completion_schedulerstd::execution::set_value_t( std::execution::get_env(std::execution::schedule(<em>scheduler</em>)) )</p>
 </div>
 </li>
 <li>
-<p><code>std::equality_comparable&lt;_Scheduler_&gt;</code></p>
+<p><code>std::equality_comparable&lt;Scheduler&gt;</code></p>
 </li>
 <li>
-<p><code>std::copy_constructible&lt;_Scheduler_&gt;</code></p>
+<p><code>std::copy_constructible&lt;Scheduler&gt;</code></p>
 </li>
 <li>
 <p><code>std::execution::get_forward_progress_guarantee(scheduler) -&gt; std::execution::forward_progress_guarantee</code></p>
@@ -736,29 +736,29 @@ static_assert(not std::execution::receiver_of&lt;example_receiver,
 <summary class="title"><code>sender&lt;<i>Sender</i>&gt;</code></summary>
 <div class="content">
 <div class="paragraph">
-<p>Senders represent asynchronous work. They may get composed from multiple senders to model a workflow. Senders can’t be run directly. Instead, they are passed to a <a href="#sender-consumers">sender consumer</a> which <code>connect`s the sender to a `receiver</code> to produce an <code>operation_state</code> which may get started. When using senders to represent work the inner workings shouldn’t matter. They do become relevant when creating sender algorithms.</p>
+<p>Senders represent asynchronous work. They may get composed from multiple senders to model a workflow. Senders can&#8217;t be run directly. Instead, they are passed to a <a href="#sender-consumers">sender consumer</a> which <code>connect`s the sender to a `receiver</code> to produce an <code>operation_state</code> which may get started. When using senders to represent work the inner workings shouldn&#8217;t matter. They do become relevant when creating sender algorithms.</p>
 </div>
 <div class="paragraph">
-<p>Requirements for <code>_Sender_</code>:</p>
+<p>Requirements for <code>Sender</code>:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>The type <code>_Sender_::sender_concept</code> is an alias for <code>sender_tag</code> or a type derived thereof or <code>_Sender_</code> is a suitable <em>awaitable</em>.</p>
+<p>The type <code>Sender::sender_concept</code> is an alias for <code>sender_tag</code> or a type derived thereof or <code>Sender</code> is a suitable <em>awaitable</em>.</p>
 </li>
 <li>
-<p><code>std::execution::get_env(_sender_)</code> is valid. By default this operation returns <code>std::execution::env&lt;&gt;</code>.</p>
+<p><code>std::execution::get_env(sender)</code> is valid. By default this operation returns <code>std::execution::env&lt;&gt;</code>.</p>
 </li>
 <li>
-<p>Rvalues of type <code>_Sender_</code> can be moved.</p>
+<p>Rvalues of type <code>Sender</code> can be moved.</p>
 </li>
 <li>
-<p>Lvalues of type <code>_Sender_</code> can be copied.</p>
+<p>Lvalues of type <code>Sender</code> can be copied.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>Typical members for <code>_Sender_</code>:</p>
+<p>Typical members for <code>Sender</code>:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -777,7 +777,7 @@ static_assert(not std::execution::receiver_of&lt;example_receiver,
 <summary class="title">Example</summary>
 <div class="content">
 <div class="paragraph">
-<p>The example shows a sender implementing an operation similar to <code>just(_value_)</code>.</p>
+<p>The example shows a sender implementing an operation similar to <code>just(value)</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -820,18 +820,18 @@ static_assert(std::execution::sender&lt;example_sender&gt;);</code></pre>
 <summary class="title"><code>sender_in&lt;<i>Sender, Env</i> = std::execution::env&lt;&gt;&gt;</code></summary>
 <div class="content">
 <div class="paragraph">
-<p>The concept <code>sender_in&lt;Sender, Env&gt;</code> tests whether <code>_Sender_</code> is a <code>sender</code>, <code>_Env_</code> is a destructible type, and <code>std::execution::get_completion_signatures&lt;_Sender_, _Env_&gt;()</code> yields a specialization of <code>std::execution::completion_signatures</code>.</p>
+<p>The concept <code>sender_in&lt;Sender, Env&gt;</code> tests whether <code>Sender</code> is a <code>sender</code>, <code>Env</code> is a destructible type, and <code>std::execution::get_completion_signatures&lt;Sender, Env&gt;()</code> yields a specialization of <code>std::execution::completion_signatures</code>.</p>
 </div>
 </div>
 </details>
 <details>
-<summary class="title"><code><i>sender-to</i>&lt;<i>Sender, Receiver</i>&gt;</code></summary>
+<summary class="title"><code><i>sender_to</i>&lt;<i>Sender, Receiver</i>&gt;</code></summary>
 <div class="content">
 <div class="paragraph">
-<p>The concept <code>sender-to&lt;Sender, Receiver&gt;</code> tests if <code>std::execution::sender_in&lt;_Sender_, std::execution::env_of_t&lt;_Receiver_&gt;&gt;</code> is true, and if <code>_Receiver_</code> can receive all <a href="#completion-signals">completion signals</a> which can be sent by <code>_Sender_</code>, and if <code>_Sender_</code> can be <code>connect`ed to `_Receiver_</code>.</p>
+<p>The concept <code>sender_to&lt;Sender, Receiver&gt;</code> tests if <code>std::execution::sender_in&lt;Sender, std::execution::env_of_t&lt;Receiver&gt;&gt;</code> is true, and if <code>Receiver</code> can receive all <a href="#completion-signals">completion signals</a> which can be sent by <code>Sender</code>, and if <code>Sender</code> can be <code>connect`ed to `Receiver</code>.</p>
 </div>
 <div class="paragraph">
-<p>To determine if <code>_Receiver_</code> can receive all <a href="#completion-signals">completion signals</a> from <code>_Sender_</code> it checks that for each <code>_Signature_</code> in <code>std::execution::get_completion_signatures&lt;_Sender_, std::execution::env_of_t&lt;_Receiver_&gt;&gt;()</code> the test <code>std::execution::receiver_of&lt;_Receiver_, completion_signatures&lt;_Signature_&gt;&gt;</code> yields true. To determine if <code>_Sender_</code> can be <code>connect`ed to `_Receiver_</code> the concept checks if <code>connect(std::declval&lt;_Sender_&gt;(), std::declval&lt;_Receiver_&gt;())</code> is a valid expression.</p>
+<p>To determine if <code>Receiver</code> can receive all <a href="#completion-signals">completion signals</a> from <code>Sender</code> it checks that for each <code>Signature</code> in <code>std::execution::get_completion_signatures&lt;Sender, std::execution::env_of_t&lt;Receiver&gt;&gt;()</code> the test <code>std::execution::receiver_of&lt;Receiver, completion_signatures&lt;Signature&gt;&gt;</code> yields true. To determine if <code>Sender</code> can be <code>connect`ed to `Receiver</code> the concept checks if <code>connect(std::declval&lt;Sender&gt;(), std::declval&lt;Receiver&gt;())</code> is a valid expression.</p>
 </div>
 </div>
 </details>
@@ -842,7 +842,7 @@ static_assert(std::execution::sender&lt;example_sender&gt;);</code></pre>
 <p>A <code>stoppable_token&lt;Token&gt;</code>, e.g., obtained via <code>std::get_stop_token(env)</code> is used to support cancellation of asynchronous operations. Using <code>token.stop_requested()</code> an active operation can poll whether it was requested to cancel. An inactive operation waiting for a notification can use an object of a specialization of the template <code>Token::callback_type</code> to get notified when cancellation is requested.</p>
 </div>
 <div class="paragraph">
-<p>Required members for <code>_Token_</code>:</p>
+<p>Required members for <code>Token</code>:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -1034,7 +1034,7 @@ static_assert(not std::unstoppable_token&lt;std::inplace_stop_token&gt;);</code>
 <summary class="title">Example</summary>
 <div class="content">
 <div class="paragraph">
-<p>When defining a custom query <code>custom</code> it is desirable to allow the query getting forwarded. It is necessary to explicitly define the result of <code>forwarding_query(custom)</code>. The result can be defined by providing a corresponding <code>query</code> member function. When using this approach the function isn’t allowed to throw, needs to return <code>bool</code>, and needs to be a core constant expression:</p>
+<p>When defining a custom query <code>custom</code> it is desirable to allow the query getting forwarded. It is necessary to explicitly define the result of <code>forwarding_query(custom)</code>. The result can be defined by providing a corresponding <code>query</code> member function. When using this approach the function isn&#8217;t allowed to throw, needs to return <code>bool</code>, and needs to be a core constant expression:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1068,7 +1068,7 @@ inline constexpr custom_t custom{};</code></pre>
 <p><strong>Default</strong>: <em>none</em></p>
 </div>
 <div class="paragraph">
-<p>The expression <code>get_allocator(env)</code> returns an <code>allocator</code> for any memory allocations in the respective context. If <code>env</code> doesn’t support this query any attempt to access it will result in a compilation error. The value of the expression <code>get_allocator(env)</code> is the result of <code>as_const(env).query(get_allocator)</code> if</p>
+<p>The expression <code>get_allocator(env)</code> returns an <code>allocator</code> for any memory allocations in the respective context. If <code>env</code> doesn&#8217;t support this query any attempt to access it will result in a compilation error. The value of the expression <code>get_allocator(env)</code> is the result of <code>as_const(env).query(get_allocator)</code> if</p>
 </div>
 <div class="ulist">
 <ul>
@@ -1147,7 +1147,7 @@ inline constexpr custom_t custom{};</code></pre>
 <p>this expression is <code>noexcept</code>;</p>
 </li>
 <li>
-<p>the expression’s type satisfies <code>scheduler</code>.</p>
+<p>the expression&#8217;s type satisfies <code>scheduler</code>.</p>
 </li>
 </ol>
 </div>
@@ -1182,7 +1182,7 @@ inline constexpr custom_t custom{};</code></pre>
 <summary class="title">Example</summary>
 <div class="content">
 <div class="paragraph">
-<p>Even when a <a href="#sender">sender</a> doesn’t need to compute the completion signatures based on an <a href="#environment">environment</a> it is necessary to provide <code>get_completion_signatures</code> member function, e.g.:</p>
+<p>Even when a <a href="#sender">sender</a> doesn&#8217;t need to compute the completion signatures based on an <a href="#environment">environment</a> it is necessary to provide <code>get_completion_signatures</code> member function, for example:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1219,7 +1219,7 @@ inline constexpr custom_t custom{};</code></pre>
 <p>this expression is <code>noexcept</code>;</p>
 </li>
 <li>
-<p>the expression’s type satisfies <code>scheduler</code>.</p>
+<p>the expression&#8217;s type satisfies <code>scheduler</code>.</p>
 </li>
 </ol>
 </div>
@@ -1256,7 +1256,7 @@ inline constexpr custom_t custom{};</code></pre>
 <p><strong>Default</strong>: <a href="#env">env&lt;&gt;</a></p>
 </div>
 <div class="paragraph">
-<p>The expression <code>get_env(queryable)</code> is used to get the environment <code>env</code> associated with <code>queryable</code>. To provide a non-default environment for a <code>queryable</code> a <code>get_env</code> member needs to be defined. If <code>queryable</code> doesn’t provide the <code>get_env</code> query an object of type <code>env&lt;&gt;</code> is returned. The value of the expression is</p>
+<p>The expression <code>get_env(queryable)</code> is used to get the environment <code>env</code> associated with <code>queryable</code>. To provide a non-default environment for a <code>queryable</code> a <code>get_env</code> member needs to be defined. If <code>queryable</code> doesn&#8217;t provide the <code>get_env</code> query an object of type <code>env&lt;&gt;</code> is returned. The value of the expression is</p>
 </div>
 <div class="ulist">
 <ul>
@@ -1298,7 +1298,7 @@ struct queryable {
 <summary class="title"><code>get_forward_progress_guarantee(<i>scheduler</i>) -&gt; forward_progress_guarantee</code></summary>
 <div class="content">
 <div class="paragraph">
-<p>The expression <code>get_forward_progress_guarantee(scheduler)</code> yields the forward progress guarantee of the <em>scheduler</em>’s execution agent. The value of the expression is equivalent to <code>as_const(scheduler).query(get_forward_progress_guarantee)</code> if</p>
+<p>The expression <code>get_forward_progress_guarantee(scheduler)</code> yields the forward progress guarantee of the <em>scheduler</em>'s execution agent. The value of the expression is equivalent to <code>as_const(scheduler).query(get_forward_progress_guarantee)</code> if</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
@@ -1309,7 +1309,7 @@ struct queryable {
 <p>this expression is <code>noexcept</code>;</p>
 </li>
 <li>
-<p>the expression’s type is <code>forward_progress_guarantee</code>.</p>
+<p>the expression&#8217;s type is <code>forward_progress_guarantee</code>.</p>
 </li>
 </ol>
 </div>
@@ -1333,7 +1333,7 @@ struct queryable {
 <p>this expression is <code>noexcept</code>;</p>
 </li>
 <li>
-<p>the expression’s type satisfies <code>scheduler</code>.</p>
+<p>the expression&#8217;s type satisfies <code>scheduler</code>.</p>
 </li>
 </ol>
 </div>
@@ -1357,7 +1357,7 @@ struct queryable {
 <p>this expression is <code>noexcept</code>;</p>
 </li>
 <li>
-<p>the expression’s type satisfies <code>scheduler</code>.</p>
+<p>the expression&#8217;s type satisfies <code>scheduler</code>.</p>
 </li>
 </ol>
 </div>
@@ -1400,7 +1400,7 @@ struct queryable {
 <summary class="title"><code>connect(<i>sender</i>, <i>receiver</i>) -&gt; <i>operation_state</i></code></summary>
 <div class="content">
 <div class="paragraph">
-<p>The expression <code>connect(sender, receiver)</code> combines <code>sender</code> and <code>receiver</code> into an operation state <code>state</code>. When this <code>state</code> gets started using <code>start(state)</code> the operation represented by <code>sender</code> gets started and reports its completion to <code>receiver</code> or an object copied or moved from <code>receiver</code>. While the operation state <code>state</code> isn’t started it can be destroyed but once it got started it needs to stay valid until one of the completion signals is called on <code>receiver</code>.</p>
+<p>The expression <code>connect(sender, receiver)</code> combines <code>sender</code> and <code>receiver</code> into an operation state <code>state</code>. When this <code>state</code> gets started using <code>start(state)</code> the operation represented by <code>sender</code> gets started and reports its completion to <code>receiver</code> or an object copied or moved from <code>receiver</code>. While the operation state <code>state</code> isn&#8217;t started it can be destroyed but once it got started it needs to stay valid until one of the completion signals is called on <code>receiver</code>.</p>
 </div>
 </div>
 </details>
@@ -1432,7 +1432,7 @@ struct queryable {
 <summary class="title"><code>start(<i>state</i>) noexcept -&gt; void</code></summary>
 <div class="content">
 <div class="paragraph">
-<p>The expression <code>start(state)</code> starts the execution of the <code>operation_state</code> object <code>state</code>. Once this expression started executing the object <code>state</code> is required to stay valid at least until one of the completion signals of <code>state</code>’s <code>receiver</code> is invoked. Once started exactly one of the completion signals is eventually called.</p>
+<p>The expression <code>start(state)</code> starts the execution of the <code>operation_state</code> object <code>state</code>. Once this expression started executing the object <code>state</code> is required to stay valid at least until one of the completion signals of <code>state&#8217;s `receiver</code> is invoked. Once started exactly one of the completion signals is eventually called.</p>
 </div>
 </div>
 </details>
@@ -1579,6 +1579,9 @@ struct queryable {
 <li>
 <p><code>index</code> is the index to process.</p>
 </li>
+<li>
+<p><code>args&#8230;&#8203;</code> are the values <code>sndr</code> completed with.</p>
+</li>
 </ol>
 </div>
 <div class="paragraph">
@@ -1596,10 +1599,10 @@ struct queryable {
 <p>The completions of <code>sndr</code>.</p>
 </li>
 <li>
-<p><a href="#set-error"><code>set_error</code></a> with an error argument for any errors the scheduler may produce.</p>
+<p><code>set_error</code> with an error argument for any errors the scheduler may produce.</p>
 </li>
 <li>
-<p><code>[set_error](#set-error)(std::exception_ptr)</code> if any of invocations of <code>fun</code> isn&#8217;t <code>noexcept</code>.</p>
+<p><code>set_error(std::exception_ptr)</code> if any of invocations of <code>fun</code> isn&#8217;t <code>noexcept</code>.</p>
 </li>
 </ul>
 </div>
@@ -1667,7 +1670,7 @@ ex::sync_wait(
 <summary class="title"><code>into_variant(<i>sender</i>) -&gt; <i>sender-of</i>&lt;set_value_t(std::variant&lt;<i>Tuple</i>...&gt;)&gt;</code></summary>
 <div class="content">
 <div class="paragraph">
-<p>The expression <code>into_variant(sender)</code> creates a sender which transforms the results of possibly multiple <code>set_value</code> completions of <code>sender</code> into one <code>set_value</code> completion representing the different upstream results as different options of a <code>variant&lt;Tuple&#8230;&#8203;&gt;</code> where each <code>Tuple</code> is a <code>tuple</code> of values initialized with the respective arguments passed to <code>set_value</code>. The order of options in the <code>variant</code> isn’t specified.</p>
+<p>The expression <code>into_variant(sender)</code> creates a sender which transforms the results of possibly multiple <code>set_value</code> completions of <code>sender</code> into one <code>set_value</code> completion representing the different upstream results as different options of a <code>variant&lt;Tuple&#8230;&#8203;&gt;</code> where each <code>Tuple</code> is a <code>tuple</code> of values initialized with the respective arguments passed to <code>set_value</code>. The order of options in the <code>variant</code> isn&#8217;t specified.</p>
 </div>
 </div>
 </details>
@@ -1990,7 +1993,7 @@ auto query_parallel_scheduler_backend() -&gt; std::shared_ptr&lt;parallel_schedu
 <summary class="title"><code>simple_counting_scope</code></summary>
 <div class="content">
 <div class="paragraph">
-<p>A <code>simple_counting_scope</code> maintains a count of associations. There are a few operations involving a <code>simple_counting_scope</code>:</p>
+<p>A <code>simple_counting_scope</code> maintains a count of <a href="#scope_association">associations</a>. There are a few operations involving a <code>simple_counting_scope</code>:</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
@@ -2356,7 +2359,7 @@ auto query_parallel_scheduler_backend() -&gt; std::shared_ptr&lt;parallel_schedu
 <p>the result of <code>fn(args&#8230;&#8203;)</code> if this expression is valid,</p>
 </li>
 <li>
-<p>the result of <em>def</em> otherwise</p>
+<p>the result of <code>def</code> otherwise</p>
 </li>
 </ol>
 </div>
@@ -2427,6 +2430,14 @@ auto query_parallel_scheduler_backend() -&gt; std::shared_ptr&lt;parallel_schedu
 <p><code>set_stopped_t()</code></p>
 </li>
 </ol>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code><i>connect-awaitable-promise</i></code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The class <code>connect-awaitable-promise</code> is a promise type intended to be used for a task type (<a href="#operation-state-task"><em>operation-state-task</em></a>) which is synthesized for awaiters which are `connect`ed to a receiver.</p>
 </div>
 </div>
 </details>
@@ -2515,6 +2526,14 @@ auto query_parallel_scheduler_backend() -&gt; std::shared_ptr&lt;parallel_schedu
 </div>
 </details>
 <details>
+<summary class="title"><code><i>is-dependent-sender-helper</i>&lt;<i>Sender</i>&gt;</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The <code>consteval</code> function template <code>is-dependent-sender-helper&lt;Sender&gt;</code> turns a potentially throwing call to <code>get_completion_signatures&lt;Sender&gt;()</code> into a Boolean constant: if this invocation throws, it returns <code>false</code> otherwise it returns <code>true</code>.</p>
+</div>
+</div>
+</details>
+<details>
 <summary class="title"><code><i>JOIN-ENV</i>(ev1, ev2)</code></summary>
 <div class="content">
 <div class="paragraph">
@@ -2574,25 +2593,179 @@ auto query_parallel_scheduler_backend() -&gt; std::shared_ptr&lt;parallel_schedu
 <summary class="title"><code><i>not-a-scheduler</i></code></summary>
 <div class="content">
 <div class="paragraph">
-<p>TODO</p>
+<p>The class <code>not-a-scheduler</code> is a <a href="#scheduler">scheduler</a> without being usable as a scheduler due to the <a href="#scheduler">schedule</a> operation returning a <a href="#not-a-sender">not-a-sender</a>. This class is used by sender senders to deal with specific errors.</p>
 </div>
 </div>
 </details>
-<div class="paragraph">
-<p>The class <code>not-a-scheduler</code> is a <a href="#scheduler">scheduler</a> without being usable as a scheduler due to the <a href="#scheduler">schedule</a> operation returning a <a href="#not-a-sedner">not-a-sender</a>. This class is used by sender senders to deal with specific errors.</p>
-</div>
+<details>
+<summary class="title"><code><i>not-a-sender</i></code></summary>
+<div class="content">
 <div class="paragraph">
 <p>The class <code>not-a-sender</code> is a <a href="#sender">sender</a> but with its always throwing <a href="#get_completion_signatures">get_completion_signatures</a> it isn&#8217;t a <a href="#sender_in">sender_in</a>. It is used to the result of <a href="#schedule">schedule</a> operation of <a href="#not-a-scheduler">not-a-scheduler</a>.</p>
 </div>
+</div>
+</details>
+<details>
+<summary class="title"><code><i>operation-state-task</i></code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The class <code>operation-state-task</code> provide a <a href="#sender">sender</a> interfrace to an awaitaible: this type gets created to <code>co_await</code> an awaiter, using the type (<a href="#connect-awaitable-promise"><em>connect-awaitable-promise</em></a>) as its promise type.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code><i>overload-set</i>&lt;<i>Fun</i>...&gt;</code></summary>
+<div class="content">
 <div class="paragraph">
 <p>The class template <code>overload-set&lt;Fun&#8230;&#8203;&gt;</code> turns a set of function objects <code>Fun&#8230;&#8203;</code> into a function object whose overload set is made up of the function objects. Only class types are supported: neither function pointers nor member function pointers are supported.</p>
 </div>
+<details>
+<summary class="title">Example</summary>
+<div class="content">
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-c++ hljs" data-lang="c++">assert(1 == std::invoke(overload-set{[](auto){ return 1; }, [](int){ return 2; }}, 0l));
 assert(2 == std::invoke(overload-set{[](auto){ return 1; }, [](int){ return 2; }}, 0));</code></pre>
 </div>
 </div>
+</div>
+</details>
+</div>
+</details>
+<details>
+<summary class="title"><code>struct <i>product-type</i>&lt;T...&gt;</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The type <code>product-type&lt;T&#8230;&#8203;&gt;</code> is a <code>tuple</code>-like type. Instead of constructors it supports only direct initialization, allowing it to hold inplace constructed elements. It supports <code>p.get&lt;I&gt;()</code> and <code>p.apply(fun)</code> member functions.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code><i>query-with-default</i>(tag, env, value)</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>Returns</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>tag(env)</code> if this expression is well-formed</p>
+</li>
+<li>
+<p><code>value</code> otherwise</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code>concept <i>queryable</i>&lt;T&gt;</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>Determines if objects of type <code>T</code> are queryable: <code>destructible&lt;T&gt;</code>. The semantic implication is that using the queryable object behaves as required.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code>concept <i>receiver-of</i>&lt;Rcvr, Signatures&gt;</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>This concept determines if an object of type <code>Rcvr</code> is a receiver (i.e., <code>receiver&lt;Rcvr&gt;</code> is <code>true</code>) and supports each of the completion signatures in <code>Signatures</code>.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code><i>SCHED-ENV</i>(sch)</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The expression <code>SCHED-ENV(sch)</code> yields a queryable <code>o</code> such that</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code><i>scope-join-t</i></code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The type <code>scope-join-t</code> is used with <code>basic-sender</code> to create a sender which completes when a counting scope becomes closed and empty.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code><i>scope-state-type</i></code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The type <code>scope-state-type</code> is used to represent the state a counting scope is currently in. The values are</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>unused</code></p>
+</li>
+<li>
+<p><code>open</code></p>
+</li>
+<li>
+<p><code>open-and-joining</code></p>
+</li>
+<li>
+<p><code>closed</code></p>
+</li>
+<li>
+<p><code>closed-and-joining</code></p>
+</li>
+<li>
+<p><code>unused-and-closed</code></p>
+</li>
+<li>
+<p><code>joined</code></p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code><i>sender-awaitable</i>&lt;Sndr, Promise&gt;</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The specialization <code>sender-awaitable&lt;Sndr, Promise&gt;</code> is an awaiter implemented by getting the result of the <code>Sndr</code> completion.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code>concept <i>sender-for</i>&lt;<i>Sndr</i>, <i>Tag</i>&gt;</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The <code>concept sender-for&lt;Sndr, Tag&gt;</code> if <code>Sndr</code> uses the tag <code>Tag</code> (via <code>tag_of&lt;Sndr&gt;</code>).</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code>concept <i>sender-in-of-impl</i>&lt;<i>Sndr</i>, <i>Completion</i>, <i>E</i>...&gt;</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The <code>concept sender-in-of-impl&lt;Sndr, Completion, E&#8230;&#8203;&gt;</code> tests whether <code>sender_in&lt;Sndr, E&#8230;&#8203;&gt;</code> is <code>true</code> and <code>Sndr&#8217;s only <a href="#set_value">set_value_t</a> completion signature has the signature `Completion</code> when using the environment <code>E&#8230;&#8203;</code>.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code>concept <i>sender-in-of</i>&lt;<i>Sndr</i>, <i>E</i>, <i>V</i>...&gt;</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The <code>concept sender-in-of&lt;Sndr, E, V&#8230;&#8203;&gt;</code> tests whether <code>sender_in&lt;Sndr, E&gt;</code> is <code>true</code> and <code>Sndr&#8217;s only <a href="#set_value">set_value_t</a> completion signature has the signature <a href="#set_value">set_value_t(V&#8230;&#8203;)</a> when using the environment `E</code>.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code>concept <i>sender-of</i>&lt;<i>Sndr</i>, <i>V</i>...&gt;</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The <code>concept sender-of&lt;Sndr, V&#8230;&#8203;&gt;</code> tests whether <code>sender_in&lt;Sndr&gt;</code> is <code>true</code> and `Sndr&#8217;s only <a href="#set_value">set_value_t</a> completion signature has the signature <a href="#set_value">set_value_t(V&#8230;&#8203;)</a>.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code>concept <i>simple-allocator</i>&lt;Alloc&gt;</code></summary>
+<div class="content">
 <div class="paragraph">
 <p>The concept <code>simple-allocator&lt;Alloc&gt;</code> determines if <code>Alloc</code> is a basic allocator. If <code>alloc</code> is an object of type <code>Alloc</code>, the following need to be <code>true</code>:</p>
 </div>
@@ -2612,6 +2785,75 @@ assert(2 == std::invoke(overload-set{[](auto){ return 1; }, [](int){ return 2; }
 </li>
 </ul>
 </div>
+</div>
+</details>
+<details>
+<summary class="title"><code>concept <i>single-sender</i>&lt;Sndr, Env...&gt;</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The test <code>single-sender&lt;Sndr, Env&#8230;&#8203;&gt;</code> is <code>true</code> if <code>Sndr</code> has exactly one successful completion signature when using an environment of type <code>Env&#8230;&#8203;</code>.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code><i>single-sender-value-type</i>&lt;Sndr, Env...&gt;</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The type <code>single-sender-value-type&lt;Sndr, Env&#8230;&#8203;&gt;</code> is defined if <code>Sndr</code> has exactly one successful completion signature <code>set_value_t(T&#8230;&#8203;)</code> when using an environment of type <code>Env&#8230;&#8203;</code>. The type is</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>T&#8230;&#8203;</code> if <code>1u == sizeof&#8230;&#8203;(T)</code> (i.e., there is one element);</p>
+</li>
+<li>
+<p><code>void</code> if <code>0u == sizeof&#8230;&#8203;(T)</code> (i.e., there is no element);</p>
+</li>
+<li>
+<p><code>std::tuple&lt;T&#8230;&#8203;&gt;</code> otherwise.</p>
+</li>
+</ul>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code><i>stop-when</i>(<i>sndr</i>, <i>token</i>)</code></summary>
+<div class="content">
+
+</div>
+</details>
+<details>
+<summary class="title"><code><i>TRY-QUERY</i>(q, tag, a...)</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>Tries to apply the query <code>tag</code> to the queryable object <code>q</code>: if passing the arguments <code>a&#8230;&#8203;</code> is valid passes these arguments (<code>AS-CONST(q).query(tag, a&#8230;&#8203;)</code>), otherwise queries <code>q</code> for <code>tag</code> without the arguments (<code>AS-CONST(q).query(tag)</code>), although the arguments are evaluated.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code><i>value-signature</i>&lt;<i>A</i>...&gt;</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>The type alias <code>value-signature&lt;A&#8230;&#8203;&gt;</code> provides the <a href="#set_value">set_value</a> signature for the given argument types <code>A&#8230;&#8203;</code>, appropriately handling the case where <code>A</code> is <code>cv void</code>.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code>concept <i>valid-completion-for</i>&lt;Signature, Rcvr&gt;</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>This concept determines if an object of type <code>Rcvr</code> supports the completion signature <code>Signature</code>.</p>
+</div>
+</div>
+</details>
+<details>
+<summary class="title"><code>concept <i>valid-specialization</i>&lt;T, Args...&gt;</code></summary>
+<div class="content">
+<div class="paragraph">
+<p>This concept determines if the class template <code>T</code> can be specialized with arguments <code>Args&#8230;&#8203;</code>, i.e., if <code>T&lt;Args&#8230;&#8203;&gt;</code> is valid.</p>
+</div>
+</div>
+</details>
 </div>
 </div>
 </div>
